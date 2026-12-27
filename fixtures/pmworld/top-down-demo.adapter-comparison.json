@@ -1,0 +1,104 @@
+{
+  "fixtureSha256": "b0e20a4a59f967a72fb531ec4e9e55f6e278fe234c241797ac60ba209f55e47b",
+  "expected": {
+    "formatVersion": 1,
+    "projectId": "pmworld-top-down-demo",
+    "projectName": "Tír Solais Δ",
+    "seed": "planet-maker-top-down-demo-v1",
+    "worldStudio": {
+      "schemaVersion": 1,
+      "activeBranchId": "branch-main",
+      "snapshotIds": [
+        "snapshot-initial",
+        "snapshot-main-harbor",
+        "snapshot-alternate-storm"
+      ],
+      "branchIds": [
+        "branch-main",
+        "branch-seventh-storm"
+      ],
+      "openQuestionIds": [
+        "question-tide-lantern",
+        "question-resolved-aster"
+      ],
+      "resolvedQuestionIds": [
+        "question-resolved-aster"
+      ],
+      "discoveryDecisionIds": [
+        "discovery-hidden-cost-fixture",
+        "discovery-dismissed-fixture"
+      ],
+      "sparkProposalIds": [
+        "spark-tir-solais"
+      ],
+      "intentionalCoherenceChallengeIds": [
+        "coherence-climate-geography-fixture"
+      ]
+    },
+    "sectionHashes": {
+      "climate": "bbfe9317d45ecb949c1469889c68eec198f13c83bc6512ce5ffd6a0c45edcb6f",
+      "cultures": "f3c60a829dc2613215e4ad3e5e3d76c9a60add5ebd3a5b7b432a8627e32d2785",
+      "ecosystems": "3ed1592bbe0ec6b0ac78b8cb601e624729514041598859fb4d7e74af6b8dfc5f",
+      "geography": "f070841da301543a2342119b4785439099b937b815e273e3a28e49908e9c280f",
+      "languages": "8ca94891e4e4545c4b3c6fc813e23971c8ae930bce9a80211ca2689d02c0f18b",
+      "mythology": "780c5d57604724d4351eb5d9a0435fa21c5adf4e58687cbf0c8a5dd902134569"
+    },
+    "regionIds": [
+      "continent-l1-1",
+      "continent-l2-2",
+      "continent-l3-3"
+    ],
+    "settlementIds": [
+      "settlement-l1-1",
+      "settlement-l2-2",
+      "settlement-l3-3"
+    ],
+    "routeIds": [
+      "route-fixture-1",
+      "route-fixture-2"
+    ],
+    "pointOfInterestIds": [
+      "anomaly-1",
+      "anomaly-2",
+      "anomaly-3",
+      "anomaly-4",
+      "anomaly-5",
+      "magic-site-1",
+      "magic-site-2",
+      "magic-site-3",
+      "magic-site-4",
+      "magic-site-5",
+      "spawn-player-1",
+      "technology-hub-1",
+      "technology-hub-2",
+      "technology-hub-3",
+      "technology-hub-4",
+      "technology-hub-5"
+    ],
+    "spawnIds": [
+      "spawn-player-1"
+    ],
+    "grid": {
+      "width": 64,
+      "height": 64,
+      "walkable": 425,
+      "blocked": 3671
+    },
+    "semanticKeys": [
+      "poi.anomaly",
+      "poi.magic-site",
+      "poi.technology-hub",
+      "route.road",
+      "route.trail",
+      "settlement.default",
+      "spawn.player",
+      "terrain.land",
+      "terrain.water"
+    ],
+    "mapMarkerCount": 15
+  },
+  "verification": {
+    "scope": "fixture-contract-only",
+    "note": "This deterministic artifact deliberately records no Unity or Unreal test verdict. Collect adapter evidence from the exact fixture SHA under test."
+  }
+}

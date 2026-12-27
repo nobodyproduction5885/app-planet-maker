@@ -1,0 +1,185 @@
+.project-library {
+  margin-bottom: 1.5rem;
+  min-width: 0;
+}
+
+.project-library-header,
+.project-row-header {
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.project-library-primary-actions,
+.project-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.project-status {
+  min-height: 1.25rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.project-status--saved {
+  color: #86efac;
+}
+
+.project-status--saving {
+  color: #7dd3fc;
+}
+
+.project-status--error {
+  color: #fca5a5;
+}
+
+.project-library-empty {
+  margin: 0;
+  padding: 0.85rem;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  border-radius: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.project-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-row {
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.62);
+  padding: 0.85rem;
+  min-width: 0;
+}
+
+.project-row--active {
+  border-color: rgba(56, 189, 248, 0.75);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18);
+}
+
+.project-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.project-row-header > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.project-row-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 650;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.project-row-meta {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.project-row-actions {
+  margin-top: 0.75rem;
+  min-width: 0;
+}
+
+.project-row-actions .input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.button-secondary,
+.button-danger {
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.button-secondary {
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  background: rgba(15, 23, 42, 0.92);
+  color: var(--text-main);
+}
+
+.button-danger {
+  border: 1px solid rgba(248, 113, 113, 0.68);
+  background: rgba(127, 29, 29, 0.28);
+  color: #fecaca;
+}
+
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-danger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .project-library-primary-actions,
+  .project-library-primary-actions .button-primary,
+  .project-library-primary-actions .button-secondary {
+    width: 100%;
+  }
+
+  .project-library-primary-actions .button-primary,
+  .project-library-primary-actions .button-secondary,
+  .project-row-actions .button-secondary,
+  .project-row-actions .button-danger {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .project-row-header {
+    align-items: stretch;
+  }
+
+  .project-row-header .button-primary {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .project-row-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .project-row-actions .input {
+    flex-basis: auto;
+    width: 100%;
+  }
+}

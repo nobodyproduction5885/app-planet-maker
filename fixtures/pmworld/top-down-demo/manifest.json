@@ -1,0 +1,81 @@
+{
+  "entries": [
+    {
+      "byteLength": 593,
+      "mediaType": "application/json",
+      "path": "bindings/asset-bindings.json",
+      "required": false,
+      "sha256": "231df3030e97b418dbf9119f39b2f6b056bcf6bdee1ba2ff54c9d0bcceaa6f21"
+    },
+    {
+      "byteLength": 3318,
+      "mediaType": "text/markdown;charset=utf-8",
+      "path": "documents/world-bible.md",
+      "required": true,
+      "sha256": "3b13cbeea7d72c51d10e121679abf1f91eb1c98e1f87c8d093c345c0fa56d714"
+    },
+    {
+      "byteLength": 651772,
+      "mediaType": "application/json",
+      "path": "map/grid.json",
+      "required": false,
+      "sha256": "e152bb948b9597de281ea6f697750e278599269b7ae93a5de2819241ff143037"
+    },
+    {
+      "byteLength": 3909,
+      "mediaType": "image/svg+xml",
+      "path": "map/map.svg",
+      "required": true,
+      "sha256": "8ba33c33e1e6ef4f941e6c838251cf74c9c72e6a0f0f3a3bdb3befb5b7b2cded"
+    },
+    {
+      "byteLength": 4770,
+      "mediaType": "application/json",
+      "path": "map/points-of-interest.json",
+      "required": false,
+      "sha256": "4b324988834f641e83f8d0c709a70d71d04afcce179f78313e53cb8fa5371185"
+    },
+    {
+      "byteLength": 3177,
+      "mediaType": "application/json",
+      "path": "map/regions.json",
+      "required": false,
+      "sha256": "004c26b961df30a2119c35fa218bf81b0b1aabaa1548ce68f464f4ed15c57dd4"
+    },
+    {
+      "byteLength": 531,
+      "mediaType": "application/json",
+      "path": "map/routes.json",
+      "required": false,
+      "sha256": "d244dd683b73fabec921093db84b3eba09981a3015a406d11ad1d85712ed6b35"
+    },
+    {
+      "byteLength": 32737,
+      "mediaType": "application/schema+json",
+      "path": "schemas/pmworld.schema.json",
+      "required": true,
+      "sha256": "54050b7c3753b6b19a2a483a48ff6a4e0e1b075c13200a9f190d3ac6c8b33ee9"
+    },
+    {
+      "byteLength": 4241004,
+      "mediaType": "application/json",
+      "path": "world.json",
+      "required": true,
+      "sha256": "528bf8dabf766bccc6e7a244b3359242dc8441b94e630ee5f44b905e2d8b7856"
+    }
+  ],
+  "exportedAt": "2026-07-30T10:00:00.000Z",
+  "format": "planet-maker-world-archive",
+  "formatVersion": 1,
+  "generatorVersion": "0.1.0",
+  "projectId": "pmworld-top-down-demo",
+  "projectName": "Tír Solais Δ",
+  "requiredEntries": [
+    "manifest.json",
+    "world.json",
+    "schemas/pmworld.schema.json",
+    "map/map.svg",
+    "documents/world-bible.md"
+  ],
+  "worldFormatVersion": 1
+}

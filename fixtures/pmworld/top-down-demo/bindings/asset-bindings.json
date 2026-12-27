@@ -1,0 +1,30 @@
+[
+  {
+    "displayName": "Magic-site placeholder",
+    "semanticKey": "poi.magic-site"
+  },
+  {
+    "displayName": "Road placeholder",
+    "semanticKey": "route.road"
+  },
+  {
+    "displayName": "Trail placeholder",
+    "semanticKey": "route.trail"
+  },
+  {
+    "displayName": "Settlement placeholder",
+    "semanticKey": "settlement.default"
+  },
+  {
+    "displayName": "Player spawn",
+    "semanticKey": "spawn.player"
+  },
+  {
+    "displayName": "Land placeholder",
+    "semanticKey": "terrain.land"
+  },
+  {
+    "displayName": "Water placeholder",
+    "semanticKey": "terrain.water"
+  }
+]

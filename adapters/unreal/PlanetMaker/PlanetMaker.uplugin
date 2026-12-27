@@ -1,0 +1,24 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Planet Maker World Importer",
+  "Description": "Imports engine-neutral .pmworld packages as generated Data Assets and top-down level scaffolding.",
+  "Category": "World Building",
+  "CreatedBy": "Nobodyworld",
+  "CanContainContent": true,
+  "IsBetaVersion": true,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "PlanetMakerRuntime",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "PlanetMakerEditor",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

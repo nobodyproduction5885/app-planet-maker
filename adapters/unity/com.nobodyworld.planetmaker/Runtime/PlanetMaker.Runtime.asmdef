@@ -1,0 +1,14 @@
+{
+  "name": "Nobodyworld.PlanetMaker.Runtime",
+  "rootNamespace": "Nobodyworld.PlanetMaker",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

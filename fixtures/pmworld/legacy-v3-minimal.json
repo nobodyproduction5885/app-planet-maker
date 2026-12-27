@@ -1,0 +1,108 @@
+{
+  "format": "planet-maker-world",
+  "formatVersion": 1,
+  "exportedAt": "2026-07-30T10:00:00.000Z",
+  "generator": {
+    "name": "Planet Maker",
+    "version": "0.1.0"
+  },
+  "project": {
+    "id": "legacy-v3-portable",
+    "projectName": "Legacy Áster",
+    "worldSchemaVersion": 3,
+    "storageSchemaVersion": 3,
+    "seed": "legacy-v3-seed",
+    "config": {
+      "name": "Legacy Áster",
+      "genre": "High Fantasy",
+      "tone": "Quiet and mythic",
+      "magicLevel": 4,
+      "techLevel": 2,
+      "weirdness": 3,
+      "themes": "Old roads",
+      "constraints": "Preserve Unicode"
+    },
+    "sections": {
+      "geography": {
+        "key": "geography",
+        "text": "Áster has a single bright inland sea.",
+        "origin": "generated",
+        "generationSeed": "legacy-v3-seed",
+        "generationVariant": 0,
+        "revision": 0,
+        "history": []
+      },
+      "climate": {
+        "key": "climate",
+        "text": "Rain follows the sea roads.",
+        "origin": "generated",
+        "generationSeed": "legacy-v3-seed",
+        "generationVariant": 0,
+        "revision": 0,
+        "history": []
+      },
+      "cultures": {
+        "key": "cultures",
+        "text": "Harbor guilds govern the coast.",
+        "origin": "generated",
+        "generationSeed": "legacy-v3-seed",
+        "generationVariant": 0,
+        "revision": 0,
+        "history": []
+      },
+      "languages": {
+        "key": "languages",
+        "text": "Sailors keep a shared trade cant.",
+        "origin": "generated",
+        "generationSeed": "legacy-v3-seed",
+        "generationVariant": 0,
+        "revision": 0,
+        "history": []
+      },
+      "mythology": {
+        "key": "mythology",
+        "text": "The sea remembers every broken oath.",
+        "origin": "generated",
+        "generationSeed": "legacy-v3-seed",
+        "generationVariant": 0,
+        "revision": 0,
+        "history": []
+      },
+      "ecosystems": {
+        "key": "ecosystems",
+        "text": "Reed whales migrate through the shallows.",
+        "origin": "generated",
+        "generationSeed": "legacy-v3-seed",
+        "generationVariant": 0,
+        "revision": 0,
+        "history": []
+      }
+    },
+    "createdAt": "2026-07-30T09:00:00.000Z",
+    "updatedAt": "2026-07-30T09:30:00.000Z"
+  },
+  "map": {
+    "coordinateSystem": {
+      "origin": "top-left",
+      "positiveX": "right",
+      "positiveY": "down",
+      "units": "normalized"
+    },
+    "width": 100,
+    "height": 100,
+    "continents": [],
+    "markers": []
+  },
+  "spatial": {
+    "regions": [],
+    "settlements": [],
+    "routes": [],
+    "pointsOfInterest": [],
+    "grid": {
+      "width": 0,
+      "height": 0,
+      "cells": []
+    }
+  },
+  "assetBindings": []
+}

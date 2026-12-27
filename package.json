@@ -1,0 +1,72 @@
+{
+  "name": "app-planet-maker",
+  "version": "0.2.0-alpha.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/preview-static.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "fixture:pmworld": "vite-node scripts/generate-pmworld-fixture.ts",
+    "validators:generate": "node scripts/generate-pmworld-validators.mjs",
+    "validators:check": "node scripts/generate-pmworld-validators.mjs --check",
+    "postinstall": "npm run validators:generate",
+    "predev": "npm run validators:generate",
+    "prebuild": "npm run validators:generate && npm run validators:check",
+    "preview": "node scripts/preview-static.mjs",
+    "tauri": "tauri",
+    "desktop:build": "tauri build --bundles nsis",
+    "pretype-check": "npm run validators:generate",
+    "pretest": "npm run validators:generate && npm run validators:check",
+    "pretest:watch": "npm run validators:generate",
+    "pretest:ui": "npm run validators:generate",
+    "prefixture:pmworld": "npm run validators:generate",
+    "acceptance": "node scripts/planet-maker-acceptance.mjs",
+    "test:acceptance-cli": "node --test tests/acceptance/planet-maker-acceptance.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "fflate": "0.8.3",
+    "next": "15.5.28",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@tauri-apps/api": "2.11.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@testing-library/jest-dom": "^6.5.0",
+    "@testing-library/react": "^16.0.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/ui": "^2.1.8",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "15.5.28",
+    "jsdom": "^25.0.1",
+    "prettier": "^3.4.2",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.8",
+    "@tauri-apps/cli": "2.11.4"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.23",
+      "sharp": "0.35.5"
+    },
+    "fast-uri": "3.1.8"
+  },
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.16.0"
+}

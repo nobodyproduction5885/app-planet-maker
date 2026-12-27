@@ -1,0 +1,11 @@
+# Keep deterministic fixtures and formatter checks stable across platforms.
+* text=auto eol=lf
+
+*.pmworld binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

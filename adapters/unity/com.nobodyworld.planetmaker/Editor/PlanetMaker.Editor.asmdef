@@ -1,0 +1,18 @@
+{
+  "name": "Nobodyworld.PlanetMaker.Editor",
+  "rootNamespace": "Nobodyworld.PlanetMaker.Editor",
+  "references": [
+    "Nobodyworld.PlanetMaker.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

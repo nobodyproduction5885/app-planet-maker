@@ -1,0 +1,36 @@
+[
+  {
+    "id": "route-fixture-1",
+    "kind": "road",
+    "name": "Lantern Road",
+    "path": [
+      {
+        "x": 45,
+        "y": 37
+      },
+      {
+        "x": 52,
+        "y": 63
+      }
+    ],
+    "semanticKey": "route.road",
+    "traversalCost": 1
+  },
+  {
+    "id": "route-fixture-2",
+    "kind": "trail",
+    "name": "Áster Trail",
+    "path": [
+      {
+        "x": 52,
+        "y": 63
+      },
+      {
+        "x": 35,
+        "y": 35
+      }
+    ],
+    "semanticKey": "route.trail",
+    "traversalCost": 1.5
+  }
+]

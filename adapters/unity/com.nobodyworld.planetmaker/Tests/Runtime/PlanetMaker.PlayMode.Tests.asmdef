@@ -1,0 +1,19 @@
+{
+  "name": "Nobodyworld.PlanetMaker.PlayMode.Tests",
+  "rootNamespace": "Nobodyworld.PlanetMaker.Tests",
+  "references": [
+    "Nobodyworld.PlanetMaker.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

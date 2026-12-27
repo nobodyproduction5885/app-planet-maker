@@ -1,0 +1,754 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.com/schemas/planet-maker/pmworld-v1.schema.json",
+  "title": "Planet Maker World Package v1",
+  "description": "Engine-neutral portable world data stored in world.json inside a .pmworld archive.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "exportedAt",
+    "generator",
+    "project",
+    "map",
+    "spatial",
+    "assetBindings"
+  ],
+  "properties": {
+    "format": { "const": "planet-maker-world" },
+    "formatVersion": { "const": 1 },
+    "exportedAt": { "type": "string", "format": "date-time" },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "Planet Maker" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    },
+    "project": { "$ref": "#/$defs/project" },
+    "map": { "$ref": "#/$defs/map" },
+    "spatial": { "$ref": "#/$defs/spatial" },
+    "assetBindings": { "$ref": "#/$defs/assetBindings" }
+  },
+  "$defs": {
+    "nonEmptyId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "semanticKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 100 },
+        "y": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "planetConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "genre",
+        "tone",
+        "magicLevel",
+        "techLevel",
+        "weirdness",
+        "themes",
+        "constraints"
+      ],
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "genre": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "tone": { "type": "string", "maxLength": 1000 },
+        "magicLevel": { "type": "number", "minimum": 0, "maximum": 10 },
+        "techLevel": { "type": "number", "minimum": 0, "maximum": 10 },
+        "weirdness": { "type": "number", "minimum": 0, "maximum": 10 },
+        "themes": { "type": "string", "maxLength": 10000 },
+        "constraints": { "type": "string", "maxLength": 10000 }
+      }
+    },
+    "sectionRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "origin", "generationSeed", "generationVariant", "reason"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "text": { "type": "string", "maxLength": 1000000 },
+        "origin": { "enum": ["generated", "edited", "imported"] },
+        "generationSeed": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "generationVariant": { "type": "integer", "minimum": 0 },
+        "reason": { "enum": ["manual-edit", "regeneration", "restore", "import"] }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "text",
+        "origin",
+        "generationSeed",
+        "generationVariant",
+        "revision",
+        "history"
+      ],
+      "properties": {
+        "key": {
+          "enum": ["geography", "climate", "cultures", "languages", "mythology", "ecosystems"]
+        },
+        "text": { "type": "string", "maxLength": 1000000 },
+        "origin": { "enum": ["generated", "edited", "imported"] },
+        "generationSeed": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "generationVariant": { "type": "integer", "minimum": 0 },
+        "revision": { "type": "integer", "minimum": 0 },
+        "history": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/sectionRevision" }
+        }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["geography", "climate", "cultures", "languages", "mythology", "ecosystems"],
+      "properties": {
+        "geography": { "$ref": "#/$defs/section" },
+        "climate": { "$ref": "#/$defs/section" },
+        "cultures": { "$ref": "#/$defs/section" },
+        "languages": { "$ref": "#/$defs/section" },
+        "mythology": { "$ref": "#/$defs/section" },
+        "ecosystems": { "$ref": "#/$defs/section" }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "projectName",
+        "worldSchemaVersion",
+        "storageSchemaVersion",
+        "seed",
+        "config",
+        "sections",
+        "worldStudio",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "oneOf": [{ "$ref": "#/$defs/nonEmptyId" }, { "type": "null" }]
+        },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "worldSchemaVersion": { "const": 4 },
+        "storageSchemaVersion": { "const": 4 },
+        "seed": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "config": { "$ref": "#/$defs/planetConfig" },
+        "sections": { "$ref": "#/$defs/sections" },
+        "worldStudio": { "$ref": "#/$defs/worldStudio" },
+        "createdAt": {
+          "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }]
+        },
+        "updatedAt": {
+          "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }]
+        }
+      }
+    },
+    "continent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "center", "radiusX", "radiusY"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "center": { "$ref": "#/$defs/point" },
+        "radiusX": { "type": "number", "exclusiveMinimum": 0 },
+        "radiusY": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "marker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "position", "semanticKey"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "kind": { "enum": ["magic-site", "technology-hub", "anomaly"] },
+        "position": { "$ref": "#/$defs/point" },
+        "semanticKey": { "$ref": "#/$defs/semanticKey" }
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinateSystem", "width", "height", "continents", "markers"],
+      "properties": {
+        "coordinateSystem": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["origin", "positiveX", "positiveY", "units"],
+          "properties": {
+            "origin": { "const": "top-left" },
+            "positiveX": { "const": "right" },
+            "positiveY": { "const": "down" },
+            "units": { "const": "normalized" }
+          }
+        },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "continents": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/continent" }
+        },
+        "markers": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/marker" }
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "polygon", "tags", "semanticKey"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "polygon": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/point" }
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 256,
+          "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+        },
+        "semanticKey": { "$ref": "#/$defs/semanticKey" },
+        "traversalCost": { "type": "number", "minimum": 0 }
+      }
+    },
+    "settlement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "position", "scale", "tags", "semanticKey"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "position": { "$ref": "#/$defs/point" },
+        "scale": { "enum": ["village", "town", "city", "capital"] },
+        "regionId": { "$ref": "#/$defs/nonEmptyId" },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 256,
+          "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+        },
+        "semanticKey": { "$ref": "#/$defs/semanticKey" }
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "kind", "path", "traversalCost", "semanticKey"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "kind": { "enum": ["road", "trail", "river", "sea-lane", "rail", "air-route", "other"] },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/point" }
+        },
+        "traversalCost": { "type": "number", "minimum": 0 },
+        "semanticKey": { "$ref": "#/$defs/semanticKey" }
+      }
+    },
+    "pointOfInterest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "kind", "position", "tags", "dangerLevel", "semanticKey"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "kind": {
+          "enum": ["landmark", "ruin", "resource", "danger", "sacred-site", "spawn", "other"]
+        },
+        "position": { "$ref": "#/$defs/point" },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 256,
+          "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+        },
+        "dangerLevel": { "type": "number", "minimum": 0, "maximum": 10 },
+        "semanticKey": { "$ref": "#/$defs/semanticKey" }
+      }
+    },
+    "gridCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "terrain", "walkable", "movementCost", "semanticKey"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0 },
+        "y": { "type": "integer", "minimum": 0 },
+        "terrain": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "walkable": { "type": "boolean" },
+        "movementCost": { "type": "number", "minimum": 0 },
+        "regionId": { "$ref": "#/$defs/nonEmptyId" },
+        "elevationBand": { "type": "integer" },
+        "semanticKey": { "$ref": "#/$defs/semanticKey" }
+      }
+    },
+    "spatial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["regions", "settlements", "routes", "pointsOfInterest", "grid"],
+      "properties": {
+        "regions": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/region" }
+        },
+        "settlements": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/settlement" }
+        },
+        "routes": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/route" }
+        },
+        "pointsOfInterest": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/pointOfInterest" }
+        },
+        "grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height", "cells"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 0, "maximum": 128 },
+            "height": { "type": "integer", "minimum": 0, "maximum": 128 },
+            "cells": {
+              "type": "array",
+              "maxItems": 16384,
+              "items": { "$ref": "#/$defs/gridCell" }
+            }
+          }
+        }
+      }
+    },
+    "assetBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semanticKey"],
+      "properties": {
+        "semanticKey": { "$ref": "#/$defs/semanticKey" },
+        "displayName": { "type": "string", "maxLength": 200 },
+        "hints": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "number", "boolean"] }
+        }
+      }
+    },
+    "assetBindings": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/assetBinding" }
+    },
+    "canonicalTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "worldGeneration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seed", "schemaVersion"],
+      "properties": {
+        "seed": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "schemaVersion": { "const": 4 }
+      }
+    },
+    "worldAcceptedState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["projectName", "config", "generation", "summary", "spatial", "assetBindings"],
+      "properties": {
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "config": { "$ref": "#/$defs/planetConfig" },
+        "generation": { "$ref": "#/$defs/worldGeneration" },
+        "summary": { "$ref": "#/$defs/sections" },
+        "spatial": { "$ref": "#/$defs/spatial" },
+        "assetBindings": { "$ref": "#/$defs/assetBindings" }
+      }
+    },
+    "outputProfileSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultProfile",
+        "includeResolvedQuestions",
+        "includeCoherenceNotes",
+        "playerSafe",
+        "gmHiddenSectionKeys"
+      ],
+      "properties": {
+        "defaultProfile": {
+          "enum": ["writer-bible", "gm-packet", "game-design-brief", "one-page-pitch"]
+        },
+        "includeResolvedQuestions": { "type": "boolean" },
+        "includeCoherenceNotes": { "type": "boolean" },
+        "playerSafe": { "type": "boolean" },
+        "gmHiddenSectionKeys": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 6,
+          "items": {
+            "enum": ["geography", "climate", "cultures", "languages", "mythology", "ecosystems"]
+          }
+        }
+      }
+    },
+    "sparkAnswers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["medium", "emotionalTone", "strangeness", "requiredTruths", "excludedConcepts"],
+      "properties": {
+        "medium": {
+          "enum": ["novel", "tabletop", "video-game", "simulation", "pure-exploration"]
+        },
+        "emotionalTone": { "type": "string", "maxLength": 10000 },
+        "strangeness": { "type": "number", "minimum": 0, "maximum": 10 },
+        "requiredTruths": { "type": "string", "maxLength": 10000 },
+        "excludedConcepts": { "type": "string", "maxLength": 10000 }
+      }
+    },
+    "sparkItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "text", "variant", "locked", "edited"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "kind": {
+          "enum": [
+            "premise",
+            "world-rule",
+            "iconic-location",
+            "central-conflict",
+            "cultural-tension",
+            "mystery"
+          ]
+        },
+        "text": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "variant": { "type": "integer", "minimum": 0 },
+        "locked": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "rerollHistory": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 64,
+          "items": { "type": "string", "minLength": 1, "maxLength": 10000 }
+        }
+      }
+    },
+    "sparkProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mode", "seed", "answers", "items"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "mode": { "enum": ["quick", "guided", "blank"] },
+        "seed": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "answers": { "$ref": "#/$defs/sparkAnswers" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/sparkItem" }
+        }
+      }
+    },
+    "discoveryDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cardId", "status", "decidedAt"],
+      "properties": {
+        "cardId": { "$ref": "#/$defs/nonEmptyId" },
+        "status": { "enum": ["accepted", "dismissed", "converted-to-question"] },
+        "acceptedText": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "targetSection": {
+          "enum": ["geography", "climate", "cultures", "languages", "mythology", "ecosystems"]
+        },
+        "decidedAt": { "$ref": "#/$defs/canonicalTimestamp" }
+      }
+    },
+    "openQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "question",
+        "status",
+        "priority",
+        "linkedSections",
+        "linkedEntityIds",
+        "source",
+        "createdAt",
+        "resolutionNotes"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "status": { "enum": ["open", "in-progress", "resolved", "deferred"] },
+        "priority": { "enum": ["low", "medium", "high", "critical"] },
+        "linkedSections": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 6,
+          "items": {
+            "enum": ["geography", "climate", "cultures", "languages", "mythology", "ecosystems"]
+          }
+        },
+        "linkedEntityIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/nonEmptyId" }
+        },
+        "source": { "enum": ["manual", "spark", "discovery", "coherence", "import"] },
+        "sourceId": { "$ref": "#/$defs/nonEmptyId" },
+        "createdAt": { "$ref": "#/$defs/canonicalTimestamp" },
+        "resolvedAt": { "$ref": "#/$defs/canonicalTimestamp" },
+        "resolutionNotes": { "type": "string", "maxLength": 10000 }
+      }
+    },
+    "coherenceDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["challengeId", "status", "explanation", "updatedAt"],
+      "properties": {
+        "challengeId": { "$ref": "#/$defs/nonEmptyId" },
+        "status": {
+          "enum": ["open", "acknowledged", "deferred", "intentionally-ignored", "resolved"]
+        },
+        "explanation": { "type": "string", "maxLength": 10000 },
+        "updatedAt": { "$ref": "#/$defs/canonicalTimestamp" }
+      }
+    },
+    "worldStudioCreativeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sparkHistory",
+        "discoveryDecisions",
+        "dismissedDiscoveryCardIds",
+        "openQuestions",
+        "coherenceDecisions",
+        "outputProfileSettings"
+      ],
+      "properties": {
+        "sparkHistory": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/sparkProposal" }
+        },
+        "discoveryDecisions": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/discoveryDecision" }
+        },
+        "dismissedDiscoveryCardIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/nonEmptyId" }
+        },
+        "openQuestions": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/openQuestion" }
+        },
+        "coherenceDecisions": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/coherenceDecision" }
+        },
+        "outputProfileSettings": { "$ref": "#/$defs/outputProfileSettings" }
+      }
+    },
+    "worldSnapshotRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "createdAt",
+        "reason",
+        "branchId",
+        "state",
+        "creativeState"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "$ref": "#/$defs/canonicalTimestamp" },
+        "reason": {
+          "enum": [
+            "manual",
+            "before-snapshot-restore",
+            "before-import-replacement",
+            "before-world-regeneration",
+            "before-spark-accept",
+            "before-what-if-accept",
+            "before-spatial-reset",
+            "before-branch-restore",
+            "spark-accept",
+            "what-if-accept",
+            "migration"
+          ]
+        },
+        "branchId": { "$ref": "#/$defs/nonEmptyId" },
+        "parentSnapshotId": { "$ref": "#/$defs/nonEmptyId" },
+        "state": { "$ref": "#/$defs/worldAcceptedState" },
+        "creativeState": { "$ref": "#/$defs/worldStudioCreativeState" }
+      }
+    },
+    "worldBranchRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "createdAt",
+        "baseSnapshotId",
+        "headSnapshotId",
+        "isMain"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "$ref": "#/$defs/canonicalTimestamp" },
+        "parentBranchId": { "$ref": "#/$defs/nonEmptyId" },
+        "baseSnapshotId": { "$ref": "#/$defs/nonEmptyId" },
+        "headSnapshotId": { "$ref": "#/$defs/nonEmptyId" },
+        "isMain": { "type": "boolean" }
+      }
+    },
+    "projectRestoreEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "action",
+        "createdAt",
+        "fromBranchId",
+        "toBranchId",
+        "fromSnapshotId",
+        "toSnapshotId"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyId" },
+        "action": {
+          "enum": ["snapshot-restore", "branch-switch", "import-replacement", "world-transform"]
+        },
+        "createdAt": { "$ref": "#/$defs/canonicalTimestamp" },
+        "fromBranchId": { "$ref": "#/$defs/nonEmptyId" },
+        "toBranchId": { "$ref": "#/$defs/nonEmptyId" },
+        "fromSnapshotId": { "$ref": "#/$defs/nonEmptyId" },
+        "toSnapshotId": { "$ref": "#/$defs/nonEmptyId" }
+      }
+    },
+    "worldStudio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "activeBranchId",
+        "snapshots",
+        "branches",
+        "undoStack",
+        "redoStack",
+        "sparkHistory",
+        "discoveryDecisions",
+        "dismissedDiscoveryCardIds",
+        "openQuestions",
+        "coherenceDecisions",
+        "outputProfileSettings"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "activeBranchId": { "$ref": "#/$defs/nonEmptyId" },
+        "snapshots": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/worldSnapshotRecord" }
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/worldBranchRecord" }
+        },
+        "undoStack": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/projectRestoreEntry" }
+        },
+        "redoStack": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/projectRestoreEntry" }
+        },
+        "sparkHistory": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/sparkProposal" }
+        },
+        "discoveryDecisions": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/discoveryDecision" }
+        },
+        "dismissedDiscoveryCardIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/nonEmptyId" }
+        },
+        "openQuestions": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/openQuestion" }
+        },
+        "coherenceDecisions": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/coherenceDecision" }
+        },
+        "outputProfileSettings": { "$ref": "#/$defs/outputProfileSettings" }
+      }
+    }
+  }
+}

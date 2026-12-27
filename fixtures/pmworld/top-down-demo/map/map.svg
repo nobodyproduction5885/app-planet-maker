@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 100 100" role="img" aria-labelledby="pmworld-map-title pmworld-map-description" data-pmworld-format="1" data-seed="planet-maker-top-down-demo-v1">
+  <title id="pmworld-map-title">Tír Solais Δ map</title>
+  <desc id="pmworld-map-description">A stylized seeded map with 3 labeled landmasses, 5 magic sites, 5 technology hubs, and 5 anomalies.</desc>
+  <metadata>{"format":"planet-maker-world-map","formatVersion":1,"seed":"planet-maker-top-down-demo-v1"}</metadata>
+  <rect width="100" height="100" fill="#0f2742" />
+  <defs>
+    <pattern id="pmworld-grid" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#7dd3fc" stroke-width="0.12" opacity="0.35" />
+    </pattern>
+  </defs>
+  <rect width="100" height="100" fill="url(#pmworld-grid)" />
+  <g data-pmworld-id="continent-l1">
+    <ellipse cx="45" cy="37" rx="15" ry="10" fill="#4d7c4b" stroke="#d1fae5" stroke-width="0.35" opacity="0.92" />
+    <rect x="40" y="33.5" width="10" height="7" rx="2" fill="#0f172a" opacity="0.92" />
+    <text x="45" y="37" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-size="5.5" font-weight="700">L1</text>
+  </g>
+  <g data-pmworld-id="continent-l2">
+    <ellipse cx="52" cy="63" rx="11" ry="9" fill="#4d7c4b" stroke="#d1fae5" stroke-width="0.35" opacity="0.92" />
+    <rect x="47" y="59.5" width="10" height="7" rx="2" fill="#0f172a" opacity="0.92" />
+    <text x="52" y="63" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-size="5.5" font-weight="700">L2</text>
+  </g>
+  <g data-pmworld-id="continent-l3">
+    <ellipse cx="35" cy="35" rx="18" ry="10" fill="#4d7c4b" stroke="#d1fae5" stroke-width="0.35" opacity="0.92" />
+    <rect x="30" y="31.5" width="10" height="7" rx="2" fill="#0f172a" opacity="0.92" />
+    <text x="35" y="35" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-size="5.5" font-weight="700">L3</text>
+  </g>
+  <circle data-pmworld-id="magic-site-1" cx="45" cy="77" r="2.4" fill="#67e8f9" stroke="#ecfeff" stroke-width="0.3" />
+  <circle data-pmworld-id="magic-site-2" cx="82" cy="61" r="2.4" fill="#67e8f9" stroke="#ecfeff" stroke-width="0.3" />
+  <circle data-pmworld-id="magic-site-3" cx="47" cy="19" r="2.4" fill="#67e8f9" stroke="#ecfeff" stroke-width="0.3" />
+  <circle data-pmworld-id="magic-site-4" cx="79" cy="84" r="2.4" fill="#67e8f9" stroke="#ecfeff" stroke-width="0.3" />
+  <circle data-pmworld-id="magic-site-5" cx="38" cy="24" r="2.4" fill="#67e8f9" stroke="#ecfeff" stroke-width="0.3" />
+  <rect data-pmworld-id="technology-hub-1" x="40" y="40" width="4" height="4" fill="#fb7185" stroke="#fff1f2" stroke-width="0.3" />
+  <rect data-pmworld-id="technology-hub-2" x="69" y="30" width="4" height="4" fill="#fb7185" stroke="#fff1f2" stroke-width="0.3" />
+  <rect data-pmworld-id="technology-hub-3" x="44" y="33" width="4" height="4" fill="#fb7185" stroke="#fff1f2" stroke-width="0.3" />
+  <rect data-pmworld-id="technology-hub-4" x="26" y="37" width="4" height="4" fill="#fb7185" stroke="#fff1f2" stroke-width="0.3" />
+  <rect data-pmworld-id="technology-hub-5" x="48" y="30" width="4" height="4" fill="#fb7185" stroke="#fff1f2" stroke-width="0.3" />
+  <polygon data-pmworld-id="anomaly-1" points="54,70 57,76 51,76" fill="#c084fc" stroke="#f3e8ff" stroke-width="0.3" />
+  <polygon data-pmworld-id="anomaly-2" points="26,42 29,48 23,48" fill="#c084fc" stroke="#f3e8ff" stroke-width="0.3" />
+  <polygon data-pmworld-id="anomaly-3" points="62,12 65,18 59,18" fill="#c084fc" stroke="#f3e8ff" stroke-width="0.3" />
+  <polygon data-pmworld-id="anomaly-4" points="52,32 55,38 49,38" fill="#c084fc" stroke="#f3e8ff" stroke-width="0.3" />
+  <polygon data-pmworld-id="anomaly-5" points="78,80 81,86 75,86" fill="#c084fc" stroke="#f3e8ff" stroke-width="0.3" />
+</svg>

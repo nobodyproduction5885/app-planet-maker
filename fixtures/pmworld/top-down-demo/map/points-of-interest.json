@@ -1,0 +1,240 @@
+{
+  "pointsOfInterest": [
+    {
+      "dangerLevel": 7,
+      "id": "anomaly-1",
+      "kind": "danger",
+      "name": "Anomaly 1",
+      "position": {
+        "x": 54,
+        "y": 73
+      },
+      "semanticKey": "poi.anomaly",
+      "tags": []
+    },
+    {
+      "dangerLevel": 7,
+      "id": "anomaly-2",
+      "kind": "danger",
+      "name": "Anomaly 2",
+      "position": {
+        "x": 26,
+        "y": 45
+      },
+      "semanticKey": "poi.anomaly",
+      "tags": []
+    },
+    {
+      "dangerLevel": 7,
+      "id": "anomaly-3",
+      "kind": "danger",
+      "name": "Anomaly 3",
+      "position": {
+        "x": 62,
+        "y": 15
+      },
+      "semanticKey": "poi.anomaly",
+      "tags": []
+    },
+    {
+      "dangerLevel": 7,
+      "id": "anomaly-4",
+      "kind": "danger",
+      "name": "Anomaly 4",
+      "position": {
+        "x": 52,
+        "y": 35
+      },
+      "semanticKey": "poi.anomaly",
+      "tags": []
+    },
+    {
+      "dangerLevel": 7,
+      "id": "anomaly-5",
+      "kind": "danger",
+      "name": "Anomaly 5",
+      "position": {
+        "x": 78,
+        "y": 83
+      },
+      "semanticKey": "poi.anomaly",
+      "tags": []
+    },
+    {
+      "dangerLevel": 3,
+      "id": "magic-site-1",
+      "kind": "sacred-site",
+      "name": "Magic Site 1",
+      "position": {
+        "x": 45,
+        "y": 77
+      },
+      "semanticKey": "poi.magic-site",
+      "tags": []
+    },
+    {
+      "dangerLevel": 3,
+      "id": "magic-site-2",
+      "kind": "sacred-site",
+      "name": "Magic Site 2",
+      "position": {
+        "x": 82,
+        "y": 61
+      },
+      "semanticKey": "poi.magic-site",
+      "tags": []
+    },
+    {
+      "dangerLevel": 3,
+      "id": "magic-site-3",
+      "kind": "sacred-site",
+      "name": "Magic Site 3",
+      "position": {
+        "x": 47,
+        "y": 19
+      },
+      "semanticKey": "poi.magic-site",
+      "tags": []
+    },
+    {
+      "dangerLevel": 3,
+      "id": "magic-site-4",
+      "kind": "sacred-site",
+      "name": "Magic Site 4",
+      "position": {
+        "x": 79,
+        "y": 84
+      },
+      "semanticKey": "poi.magic-site",
+      "tags": []
+    },
+    {
+      "dangerLevel": 3,
+      "id": "magic-site-5",
+      "kind": "sacred-site",
+      "name": "Magic Site 5",
+      "position": {
+        "x": 38,
+        "y": 24
+      },
+      "semanticKey": "poi.magic-site",
+      "tags": []
+    },
+    {
+      "dangerLevel": 0,
+      "id": "spawn-player-1",
+      "kind": "spawn",
+      "name": "Player Spawn",
+      "position": {
+        "x": 28.906,
+        "y": 25.781
+      },
+      "semanticKey": "spawn.player",
+      "tags": []
+    },
+    {
+      "dangerLevel": 1,
+      "id": "technology-hub-1",
+      "kind": "landmark",
+      "name": "Technology Hub 1",
+      "position": {
+        "x": 42,
+        "y": 42
+      },
+      "semanticKey": "poi.technology-hub",
+      "tags": []
+    },
+    {
+      "dangerLevel": 1,
+      "id": "technology-hub-2",
+      "kind": "landmark",
+      "name": "Technology Hub 2",
+      "position": {
+        "x": 71,
+        "y": 32
+      },
+      "semanticKey": "poi.technology-hub",
+      "tags": []
+    },
+    {
+      "dangerLevel": 1,
+      "id": "technology-hub-3",
+      "kind": "landmark",
+      "name": "Technology Hub 3",
+      "position": {
+        "x": 46,
+        "y": 35
+      },
+      "semanticKey": "poi.technology-hub",
+      "tags": []
+    },
+    {
+      "dangerLevel": 1,
+      "id": "technology-hub-4",
+      "kind": "landmark",
+      "name": "Technology Hub 4",
+      "position": {
+        "x": 28,
+        "y": 39
+      },
+      "semanticKey": "poi.technology-hub",
+      "tags": []
+    },
+    {
+      "dangerLevel": 1,
+      "id": "technology-hub-5",
+      "kind": "landmark",
+      "name": "Technology Hub 5",
+      "position": {
+        "x": 50,
+        "y": 32
+      },
+      "semanticKey": "poi.technology-hub",
+      "tags": []
+    }
+  ],
+  "settlements": [
+    {
+      "id": "settlement-l1-1",
+      "name": "L1 Haven",
+      "position": {
+        "x": 45,
+        "y": 37
+      },
+      "regionId": "continent-l1-1",
+      "scale": "town",
+      "semanticKey": "settlement.default",
+      "tags": [
+        "generated-scaffold"
+      ]
+    },
+    {
+      "id": "settlement-l2-2",
+      "name": "L2 Haven",
+      "position": {
+        "x": 52,
+        "y": 63
+      },
+      "regionId": "continent-l2-2",
+      "scale": "village",
+      "semanticKey": "settlement.default",
+      "tags": [
+        "generated-scaffold"
+      ]
+    },
+    {
+      "id": "settlement-l3-3",
+      "name": "L3 Haven",
+      "position": {
+        "x": 35,
+        "y": 35
+      },
+      "regionId": "continent-l3-3",
+      "scale": "village",
+      "semanticKey": "settlement.default",
+      "tags": [
+        "generated-scaffold"
+      ]
+    }
+  ]
+}

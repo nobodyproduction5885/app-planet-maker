@@ -1,0 +1,21 @@
+{
+  "name": "com.nobodyworld.planetmaker",
+  "version": "0.1.0",
+  "displayName": "Planet Maker World Importer",
+  "description": "Imports engine-neutral .pmworld packages into Unity as generated world data and top-down scene scaffolding.",
+  "unity": "6000.0",
+  "keywords": [
+    "worldbuilding",
+    "tilemap",
+    "top-down",
+    "importer"
+  ],
+  "samples": [
+    {
+      "displayName": "Top-Down Starter",
+      "description": "Placeholder exploration scaffold for imported Planet Maker worlds.",
+      "path": "Samples~/TopDownStarter"
+    }
+  ],
+  "private": true
+}
