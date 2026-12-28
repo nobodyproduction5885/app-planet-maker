@@ -7,7 +7,6 @@ export default defineConfig({
   test: {
     globals: true,
     maxWorkers: 2,
-    minWorkers: 1,
     environment: "jsdom",
     setupFiles: ["./tests/setup.ts"],
     include: ["**/*.{test,spec}.{ts,tsx}"]
