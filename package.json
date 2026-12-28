@@ -35,7 +35,7 @@
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "fflate": "0.8.3",
-    "next": "15.5.28",
+    "next": "15.5.29",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "@tauri-apps/api": "2.11.1"
@@ -50,7 +50,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/ui": "4.1.12",
     "eslint": "^9.0.0",
-    "eslint-config-next": "15.5.28",
+    "eslint-config-next": "15.5.29",
     "jsdom": "^27.4.0",
     "prettier": "^3.4.2",
     "typescript": "^5.6.0",
@@ -64,7 +64,8 @@
     },
     "fast-uri": "3.1.9",
     "picomatch@2": "2.3.2",
-    "postcss@8": "8.5.35"
+    "postcss@8": "8.5.35",
+    "minimatch@9": "11.0.28"
   },
   "engines": {
     "node": ">=24 <25",
