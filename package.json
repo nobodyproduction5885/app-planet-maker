@@ -3,7 +3,7 @@
   "version": "0.2.0-alpha.1",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 127.0.0.1",
     "build": "next build",
     "start": "node scripts/preview-static.mjs",
     "lint": "eslint .",
@@ -48,13 +48,13 @@
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "@vitest/ui": "^2.1.8",
+    "@vitest/ui": "4.1.12",
     "eslint": "^9.0.0",
     "eslint-config-next": "15.5.28",
-    "jsdom": "^25.0.1",
+    "jsdom": "^27.4.0",
     "prettier": "^3.4.2",
     "typescript": "^5.6.0",
-    "vitest": "^2.1.8",
+    "vitest": "4.1.12",
     "@tauri-apps/cli": "2.11.4"
   },
   "overrides": {
@@ -62,7 +62,9 @@
       "postcss": "8.5.23",
       "sharp": "0.35.5"
     },
-    "fast-uri": "3.1.8"
+    "fast-uri": "3.1.9",
+    "picomatch@2": "2.3.2",
+    "postcss@8": "8.5.35"
   },
   "engines": {
     "node": ">=24 <25",

@@ -1,24 +1,34 @@
 # Planet Maker
 
-Design planets and organize worldbuilding details for stories and games.
+**Fun project · Creative sandbox** · Source under review
 
-## Source overview
+Generate reproducible fictional worlds for tabletop games and stories.
 
-The workspace includes `src/`, `src-tauri/`, `tests/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `package.json`, `src-tauri/Cargo.toml` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`fixtures/pmworld/top-down-demo/documents/world-bible.md`](fixtures/pmworld/top-down-demo/documents/world-bible.md).
 
-## Local data
+Use the demo seed and check that names including Tír Solais survive a save and reimport. Treat exported worlds as fictional content.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+The portable demo includes a seeded fictional world with Unicode names. Try a copy and check that its names and identifiers survive export and reimport.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Check Rust with cargo check --locked --manifest-path src-tauri/Cargo.toml after preparing any desktop resources. This does not produce an installer.
+## Check the source
+
+Use Node 24.18 or a compatible later 24.x release and `npm@11.16.0`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+```
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
