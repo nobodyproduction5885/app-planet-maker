@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // NW-ScriptId: node-20261021-planet-maker-photoshoot-consumer
-// NW-Revision: 0
+// NW-Revision: 1
 // Thin application-specific client: Repo Photoshoot owns native review, capture and baselines.
 import { createHash, randomUUID } from "node:crypto";
 import { execFile } from "node:child_process";
@@ -79,8 +79,8 @@ export function plan() {
     checkpoint: CHECKPOINT,
     projectId: PROJECT_ID,
     requiredState: "Installed acceptance application showing its first local/start-recent surface",
-    evidenceOwner: "Nobodyworld/dev-repo-photoshoot",
-    consumer: "Nobodyworld/app-planet-maker",
+    evidenceOwner: "nobodyproduction5885/dev-repo-photoshoot",
+    consumer: "nobodyproduction5885/app-planet-maker",
     screenshotAcceptance: "NOT_ESTABLISHED",
     nativeInput: "NOT_AUTHORIZED",
     prerequisites: [
