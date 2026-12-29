@@ -27,7 +27,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-The `test:acceptance-cli` command refers to a test outside this snapshot. For a repeatability check, generate a disposable world twice with the same seed and compare the exported names and terrain. Record installed CLI acceptance separately.
+Run `npm run test:acceptance-cli` to check argument handling, simulated host availability and the expected app document. The tests use synthetic observations and leave the installed app and its drivers alone. For a repeatability check, generate a disposable world twice with the same seed and compare the exported names and terrain. Record installed CLI acceptance separately.
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
