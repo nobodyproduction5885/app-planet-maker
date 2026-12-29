@@ -20,12 +20,14 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
-Use Node 24.18 or a compatible later 24.x release and `npm@11.16.0`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+Use Node 24.18 or a compatible later 24.x release and `npm@11.16.0`. See [package scripts](package.json) for the full command list. Start in a clean checkout at the repository root.
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 ```
+
+The `test:acceptance-cli` command refers to a test outside this snapshot. For a repeatability check, generate a disposable world twice with the same seed and compare the exported names and terrain. Record installed CLI acceptance separately.
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
